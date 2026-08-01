@@ -3,6 +3,7 @@
 import sys
 import unittest
 from pathlib import Path
+from time import perf_counter
 
 
 SRC_DIRECTORY = Path(__file__).resolve().parents[1] / "src"
@@ -68,7 +69,28 @@ class TestInventory(unittest.TestCase):
         self.assertEqual(len(results), 2)
         self.assertEqual(results[0]["code"], "P002")
         self.assertEqual(results[1]["code"], "P003")
+    def test_search_performance_rnf_007(self) -> None:
+        for index in range(1000):
+            self.inventory.register_product(
+                f"P{index:04d}",
+                f"Producto {index}",
+                10,
+                1.00,
+            )
 
+        durations = []
+
+        for _ in range(20):
+            start_time = perf_counter()
+            results = self.inventory.search_products("Producto")
+            durations.append(perf_counter() - start_time)
+
+        compliant_searches = sum(
+            duration <= 2.0 for duration in durations
+        )
+
+        self.assertEqual(len(results), 1000)
+        self.assertGreaterEqual(compliant_searches, 19)
 
 if __name__ == "__main__":
     unittest.main()

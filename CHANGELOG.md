@@ -4,7 +4,11 @@ En este archivo se documentan los cambios importantes del sistema.
 
 ## [Unreleased]
 
-No existen cambios pendientes antes de crear la línea base.
+### Agregado
+
+- Requisito RNF-007 para rendimiento de búsquedas.
+- Prueba automática con 1000 productos y 20 búsquedas.
+- Evidencia del cambio posterior a la línea base v1.0.
 
 ## [v1.0] - 2026-07-30
 
