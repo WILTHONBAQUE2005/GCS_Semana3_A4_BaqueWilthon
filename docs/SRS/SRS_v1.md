@@ -6,7 +6,7 @@
 |---|---|
 | Documento | SRS |
 | Versión | 1.0 |
-| Estado | Candidato para línea base |
+| Estado | Modificado después de la línea base v1.0 |
 | Autor | Baque Wilthon |
 | Caso | Sistema de inventario |
 
@@ -43,6 +43,7 @@ La versión inicial funcionará en memoria y no utilizará base de datos, interf
 | ID | Requisito | Descripción | Criterio de aceptación |
 |---|---|---|---|
 | REQ-006 | Mantenibilidad y configuración segura | El código deberá estar dividido en funciones y la configuración no deberá incluir contraseñas ni datos sensibles. | Las operaciones tienen pruebas y el repositorio solo contiene `config.example`. |
+| RNF-007 | Rendimiento de búsqueda | El sistema deberá completar al menos el 95% de las búsquedas en 2 segundos o menos con un máximo de 1000 productos. | Al menos 19 de 20 búsquedas cumplen el límite establecido. |
 
 ## 6. Restricciones
 
@@ -62,7 +63,8 @@ La versión inicial funcionará en memoria y no utilizará base de datos, interf
 | REQ-004 | `low_stock_report()` | `test_low_stock_report()` |
 | REQ-005 | `register_product()` | `test_reject_duplicate_code()` |
 | REQ-006 | Código, pruebas y configuración | Revisión del repositorio |
+| RNF-007 | `search_products()` | `test_search_performance_rnf_007()` |
 
 ## 8. Aprobación
 
-Los requisitos REQ-001 a REQ-006 podrán formar parte de la línea base v1.0 después de comprobar la implementación, las pruebas y los documentos de calidad.
+Los requisitos REQ-001 a REQ-006 pertenecen a la línea base v1.0. El requisito RNF-007 fue agregado posteriormente mediante un cambio controlado.
